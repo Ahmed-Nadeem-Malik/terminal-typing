@@ -1,4 +1,4 @@
-package keyrush
+package terminal_typing
 
 import "core:fmt"
 import "core:strings"
@@ -110,7 +110,7 @@ history_view :: proc(h: ^History, offset: int) {
 main :: proc() {
 	db := open_history()
 	if db == nil {
-		fmt.eprintln("Keyrush could not open its scores database.")
+		fmt.eprintln("terminal-typing could not open its scores database.")
 		return
 	}
 	defer sqlite3_close(db)
@@ -173,7 +173,7 @@ main :: proc() {
 		if small {
 			center(0,"resize to 58 × 20",Gold)
 		} else {
-			put(1,0,"▂▅█  keyrush",Gold|Bold)
+			put(1,0,"▂▅█  terminal-typing",Gold|Bold)
 			best := fmt.tprint(h.best) if h.total > 0 else "–"
 			info := fmt.tprintf("%d%s   ·   best %s wpm",r.limit,"s" if r.mode == .Time else " words",best)
 			put(1,width-strings.rune_count(info),info,Muted)

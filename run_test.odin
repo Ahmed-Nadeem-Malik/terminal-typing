@@ -1,5 +1,5 @@
 #+feature dynamic-literals
-package keyrush
+package terminal_typing
 
 import "core:testing"
 

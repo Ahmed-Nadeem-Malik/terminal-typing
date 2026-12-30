@@ -1,4 +1,4 @@
-package keyrush
+package terminal_typing
 
 import "core:fmt"
 import "core:os"
@@ -28,7 +28,7 @@ History :: struct {
 open_history :: proc() -> rawptr {
 	dir, err := os.user_data_dir(context.temp_allocator)
 	if err != nil { return nil }
-	folder := fmt.tprintf("%s/keyrush", dir)
+	folder := fmt.tprintf("%s/terminal-typing", dir)
 	if mkdir_err := os.make_directory_all(folder); mkdir_err != nil && mkdir_err != .Exist { return nil }
 	db: rawptr
 	path := strings.clone_to_cstring(fmt.tprintf("%s/runs.db", folder), context.temp_allocator)

@@ -1,4 +1,4 @@
-package keyrush
+package terminal_typing
 
 import "core:math"
 
